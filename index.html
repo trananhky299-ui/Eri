@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="ulala.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calling Card - Sanrio Cute</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+    <audio id="sanrioMusic" loop>
+    <source src="(119) Naruto - Afternoon of Konoha - YouTube.mp3" type="audio/mpeg">
+</audio>
+</head>
+<body>
+<div class="corner-ribbon">YOUTH!</div>
+<audio id="sanrioMusic" loop>
+    <source src="bgm-kitty.mp3" type="audio/mpeg">
+</audio>
+
+<div class="sun"></div>
+<div class="grass">
+</div>
+
+<div id="mascot-bubbles"></div>
+
+<div class="card">
+  <div class="zoom-control">
+        <div id="zoomToggle">🔍</div> 
+        <input type="range" id="zoomSlider" min="50" max="150" value="100">
+    </div>
+    
+    <div class="card-header">
+        <span>🎀TO ERI🎀</span>
+    </div>
+    
+   <div class="card-body">
+    <div class="scroll-content">
+   <p style="text-align: center; line-height: 1.6;">
+    ベトナム, 그리고 EIUを選んでくれて本当にありがとう！<br><br><br>
+    
+    君たちの明るさと、あの完璧な「ジョジョ立ち」のセンス <br><br>
+    
+    マカロンボックスのキーホルダー、本当にありがとう！めっちゃ可愛い！<br><br><br>
+    
+    日本に戻っても、その「燃えるお前の志（こころ）」を忘れずにね！<br><br><br>
+    
+    いつか日本で会った時は、渋谷の真ん中で一緒にジョジョ立ちをしよう！<br>
+   
+    
+    約束だぞ！だってばよ！🍥🔥
+</p>
+
+  <div class="signature-stickers">
+    <div class="sticker s-black">IG-not.anhkydotcom</div>
+    <div class="sticker s-orange">from VN</div>
+    <div class="sticker s-green">IG-conheotruutuong</div>
+</div>
+        <div style="height: 60px;"></div>
+    </div>
+</div>
+</div>
+
+<script>
+// ==========================================
+// 1. NHẠC NỀN TỰ ĐỘNG KHI CHẠM MÀN HÌNH
+// ==========================================
+const bgm = document.getElementById("sanrioMusic");
+
+function startMusic() {
+    // Kiểm tra xem nhạc có đang dừng không, nếu dừng thì cho phát
+    if (bgm.paused) {
+        bgm.play().then(() => {
+            console.log("Nhạc lên rồiiiii!");
+        }).catch(err => {
+            console.log("Lỗi chưa phát được nhạc (do trình duyệt chặn):", err);
+        });
+    }
+    
+    // Gỡ bỏ sự kiện sau khi đã phát nhạc thành công để tối ưu, không bị gọi lại nhiều lần
+    document.removeEventListener("click", startMusic);
+    document.removeEventListener("touchstart", startMusic);
+}
+
+// Bắt sự kiện người dùng click chuột (PC) hoặc chạm ngón tay (Điện thoại) vào bất cứ đâu trên màn hình
+document.addEventListener("click", startMusic);
+document.addEventListener("touchstart", startMusic);
+
+// ==========================================
+// 2. KÉO THẢ VÀ ZOOM (HOẠT ĐỘNG CHUẨN)
+// ==========================================
+const header = document.querySelector(".card-header");
+const slider = document.getElementById("zoomSlider");
+const card = document.querySelector(".card");
+const zoomToggle = document.getElementById("zoomToggle");
+// Dừng ngay việc kéo thiệp nếu người dùng đang thao tác trên khu vực Zoom
+const zoomArea = document.querySelector(".zoom-control");
+zoomArea.addEventListener("mousedown", (e) => e.stopPropagation());
+zoomArea.addEventListener("touchstart", (e) => e.stopPropagation(), { passive: true });
+let posX = 0, posY = 0, startX = 0, startY = 0, isDragging = false;
+
+function updateTransform() {
+    const scaleValue = slider.value / 100;
+    card.style.transform = `translate(calc(-50% + ${posX}px), calc(-50% + ${posY}px)) scale(${scaleValue})`;
+}
+
+zoomToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    slider.classList.toggle("show");
+});
+
+slider.addEventListener("input", updateTransform);
+
+document.addEventListener("click", (e) => {
+    if (!e.target.closest('.zoom-control')) slider.classList.remove("show");
+});
+
+const dragStart = (e) => {
+    isDragging = true;
+    const clientX = e.type.includes("touch") ? e.touches[0].clientX : e.clientX;
+    const clientY = e.type.includes("touch") ? e.touches[0].clientY : e.clientY;
+    startX = clientX - posX;
+    startY = clientY - posY;
+    card.style.transition = 'none';
+};
+
+const dragMove = (e) => {
+    if (!isDragging) return;
+    const clientX = e.type.includes("touch") ? e.touches[0].clientX : e.clientX;
+    const clientY = e.type.includes("touch") ? e.touches[0].clientY : e.clientY;
+    posX = clientX - startX;
+    posY = clientY - startY;
+    updateTransform();
+};
+
+const dragEnd = () => {
+    isDragging = false;
+    card.style.transition = 'transform 0.1s ease-out';
+};
+
+header.addEventListener("mousedown", dragStart);
+header.addEventListener("touchstart", dragStart, { passive: false });
+window.addEventListener("mousemove", dragMove);
+window.addEventListener("touchmove", dragMove, { passive: false });
+window.addEventListener("mouseup", dragEnd);
+window.addEventListener("touchend", dragEnd);
+
+// ==========================================
+// 3. HIỆU ỨNG TRANG WEB (THỎ, MÂY, JOJO, LEE)
+// ==========================================
+
+// A. Chữ Menacing bay ngang
+const menaceTypes = ['ゴ', 'ゴゴ', 'ゴゴゴ'];
+function spawnMenacing() {
+    const text = document.createElement('div');
+    text.className = 'menacing-text';
+    text.innerText = menaceTypes[Math.floor(Math.random() * menaceTypes.length)];
+    text.style.top = Math.random() * 80 + 'vh';
+    const duration = Math.random() * 3 + 3;
+    text.style.animationDuration = duration + 's';
+    document.body.appendChild(text);
+    setTimeout(() => text.remove(), duration * 1000);
+}
+
+// B. Đẻ Mây bay
+function spawnClouds() {
+    for (let i = 0; i < 4; i++) {
+        const cloud = document.createElement('div');
+        cloud.className = 'cloud';
+        cloud.style.top = (Math.random() * 20 + 5) + 'vh';
+        let cloudPos = Math.random() * 100;
+        cloud.style.left = cloudPos + 'vw';
+
+        function floatCloud() {
+            cloudPos += 0.05;
+            if (cloudPos > 110) cloudPos = -20;
+            cloud.style.left = cloudPos + 'vw';
+            requestAnimationFrame(floatCloud);
+        }
+        floatCloud();
+        document.body.appendChild(cloud);
+    }
+}
+
+// C. Vườn thỏ Minecraft chạy tung tăng
+const rabbitTypes = ['bunny1.png', 'bunny2.png', 'bunny3.png'];
+function spawnRabbits() {
+    const grass = document.querySelector('.grass');
+    for (let i = 0; i < 6; i++) {
+        const bunny = document.createElement('img');
+        bunny.src = rabbitTypes[i % rabbitTypes.length];
+        bunny.className = 'rabbit-mc hop-animation';
+        let currentLeft = Math.random() * 90;
+        bunny.style.left = currentLeft + 'vw';
+        bunny.style.animationDelay = Math.random() * 0.5 + 's';
+        grass.appendChild(bunny);
+
+        function moveBunny() {
+            const targetLeft = Math.random() * 90;
+            if (targetLeft > currentLeft) {
+                bunny.style.transform = "scaleX(-1)"; 
+            } else {
+                bunny.style.transform = "scaleX(1)"; 
+            }
+            currentLeft = targetLeft;
+            bunny.style.left = currentLeft + 'vw';
+            setTimeout(moveBunny, Math.random() * 4000 + 3000);
+        }
+        setTimeout(moveBunny, Math.random() * 2000);
+    }
+}
+
+// D. Hỗn hợp Lee & JoJo bay từ dưới lên
+const floatAssets = ['rocklee.png', 'rocklee2.png', 'rocklee3.png', 'thobaymau.png', 'thobaymau2.png', 'banana.png', 'arrow.png'];
+function spawnFloatingItems() {
+    const item = document.createElement('img');
+    item.src = floatAssets[Math.floor(Math.random() * floatAssets.length)];
+    item.className = 'flying-lee float-item'; // Dùng chung class để có animation bay
+    
+    const size = Math.random() * 40 + 60; 
+    item.style.width = size + 'px';
+    item.style.left = Math.random() * 90 + 'vw';
+    
+    // Thêm hướng bay xéo cho nó tự nhiên
+    const moveX = (Math.random() - 0.5) * 200 + 'px';
+    item.style.setProperty('--moveX', moveX);
+    
+    const duration = Math.random() * 5 + 5;
+    item.style.animationDuration = duration + 's';
+    
+    document.body.appendChild(item);
+    setTimeout(() => item.remove(), duration * 1000);
+}
+
+// ==========================================
+// 4. CHẠY TẤT CẢ KHI LOAD WEB
+// ==========================================
+window.addEventListener('load', () => {
+    spawnClouds();
+    spawnRabbits();
+    setInterval(spawnMenacing, 1000); // Chữ Menacing bay
+    setInterval(spawnFloatingItems, 1500); // Đồ bay lơ lửng
+});
+</script>
+</body>
+</html>
